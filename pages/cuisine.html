@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Culinary Map of Hue — HUE HERITAGE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'royal-hue-purple': '#4A2545',
+            'on-royal-hue-purple': '#FAF8F5',
+            'purple-hover': '#300E2D',
+            'purple-tint': '#FCECF5',
+            'imperial-gold': '#D4AF37',
+            'on-imperial-gold': '#241A00',
+            'gold-hover': '#CCA730',
+            'gold-tint': '#FFEFCC',
+            'on-gold-tint': '#3C2F00',
+            'ivory-white': '#FAF8F5',
+            'on-ivory-white': '#1B1C1A',
+            'surface-card': '#FFFFFF',
+            'on-surface-card': '#1B1C1A',
+            'surface-subtle': '#F2F0ED',
+            'on-surface-subtle': '#30312F',
+            'surface-dark': '#300E2D',
+            'on-surface-dark': '#FAF8F5',
+            'text-muted': '#5E5E5C',
+            'text-on-dark-muted': '#D1C3CB',
+            'outline': '#9A8D95',
+            'outline-subtle': '#E4E2DF',
+          },
+          fontFamily: {
+            'display': ['"Playfair Display"', 'serif'],
+            'headline': ['"Playfair Display"', 'serif'],
+            'title': ['"Playfair Display"', 'serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <!-- Liên kết file CSS tách riêng -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-ivory-white text-on-ivory-white font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-ivory-white/95 backdrop-blur border-b border-outline-subtle">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between gap-6">
+        <a href="index.html" class="flex items-center gap-2 shrink-0">
+          <span class="w-9 h-9 rounded-full border-2 border-imperial-gold bg-royal-hue-purple text-imperial-gold flex items-center justify-center font-display font-bold">H</span>
+          <span class="font-display text-xl font-bold tracking-wide text-royal-hue-purple uppercase">HUE HERITAGE</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-6">
+          <a href="index.html" class="font-label text-sm font-semibold text-on-ivory-white hover:text-royal-hue-purple transition-colors">Home</a>
+          <a href="destinations.html" class="font-label text-sm font-semibold text-on-ivory-white hover:text-royal-hue-purple transition-colors">Destinations</a>
+          <a href="tours.html" class="font-label text-sm font-semibold text-on-ivory-white hover:text-royal-hue-purple transition-colors">Tours</a>
+          <a href="cuisine.html" class="font-label text-sm font-semibold text-royal-hue-purple border-b-2 border-imperial-gold pb-1">Cuisine</a>
+          <a href="contact.html" class="font-label text-sm font-semibold text-on-ivory-white hover:text-royal-hue-purple transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <form role="search" onsubmit="handleHeaderSearch(event)" class="hidden sm:flex items-center bg-surface-subtle border border-outline-subtle rounded px-4 py-1.5 focus-within:ring-2 focus-within:ring-imperial-gold">
+            <input id="header-search-input" type="search" placeholder="Search Citadel, tours..." class="bg-transparent border-0 p-0 text-sm text-on-ivory-white placeholder:text-text-muted focus:ring-0 w-40 md:w-44">
+            <button type="submit" class="inline-flex items-center justify-center text-royal-hue-purple hover:text-purple-hover ml-2">
+              <span class="material-symbols-outlined text-base">search</span>
+            </button>
+          </form>
+
+          <button type="button" onclick="showToast('Sign in or create an account to manage your Hue Heritage bookings.')" class="px-4 py-2 rounded bg-royal-hue-purple text-on-royal-hue-purple text-sm font-semibold hover:bg-purple-hover transition-colors shrink-0">
+            Login / Register
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Page Header Banner -->
+      <section class="bg-royal-hue-purple text-on-royal-hue-purple border-b-4 border-imperial-gold">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-12 text-center flex flex-col items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-widest text-imperial-gold">Royal &amp; Street Gastronomy</span>
+          <h1 class="font-headline text-3xl md:text-5xl font-bold text-on-royal-hue-purple">Culinary Map of Hue</h1>
+          <p class="text-base text-text-on-dark-muted max-w-2xl mt-1">
+            From courtly banquets crafted for Nguyen emperors to bustling morning noodle stalls along the Perfume River.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Editorial Horizontal Showcase Cards for 4 Iconic Dishes -->
+      <section class="max-w-7xl mx-auto px-4 md:px-8 py-16 flex flex-col gap-8">
+
+        <!-- Dish 1: Bun Bo Hue -->
+        <article class="heritage-card bg-surface-card text-on-surface-card rounded-xl border border-outline-subtle overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-5 aspect-[4/3] lg:aspect-auto bg-surface-subtle overflow-hidden">
+            <img src="../assets/images/Bun Bo Hue (Hue Beef Noodle Soup).jpg" alt="Bun Bo Hue beef noodle soup" class="w-full h-full object-cover">
+          </div>
+          <div class="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="self-start text-xs font-semibold text-on-gold-tint bg-gold-tint px-3 py-1 rounded-full">Signature Noodle Soup</span>
+              <h2 class="font-headline text-2xl md:text-3xl font-bold text-royal-hue-purple">Bun Bo Hue (Hue Beef Noodle Soup)</h2>
+              <p class="text-base text-text-muted leading-relaxed">
+                Hue's most celebrated morning ritual: a deeply aromatic broth simmered with beef bones, bruised lemongrass, and fermented shrimp paste, ladled over thick round rice noodles, tender beef shank, pork knuckle, and crisp banana blossom.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-outline-subtle">
+              <div class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-royal-hue-purple shrink-0">storefront</span>
+                <div>
+                  <span class="block text-xs text-text-muted">Recommended Addresses</span>
+                  <span class="text-sm text-on-surface-card">Bun Bo Ba Tuyet (47 Nguyen Cong Tru) · Bun Bo Me Keo (20 Bach Dang)</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-royal-hue-purple shrink-0">payments</span>
+                <div>
+                  <span class="block text-xs text-text-muted">Average Price Range</span>
+                  <span class="text-sm text-royal-hue-purple font-semibold">40,000 – 65,000 VND / bowl</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Dish 2: Banh Beo - Nam - Loc -->
+        <article class="heritage-card bg-surface-card text-on-surface-card rounded-xl border border-outline-subtle overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between gap-4 order-2 lg:order-1">
+            <div class="flex flex-col gap-2">
+              <span class="self-start text-xs font-semibold text-on-gold-tint bg-gold-tint px-3 py-1 rounded-full">Royal Banquet Trio</span>
+              <h2 class="font-headline text-2xl md:text-3xl font-bold text-royal-hue-purple">Banh Beo - Nam - Loc (Traditional Steamed Rice Cakes)</h2>
+              <p class="text-base text-text-muted leading-relaxed">
+                A delicate trio born in Hue's royal kitchens: porcelain saucers of steamed Banh Beo topped with toasted shrimp floss, banana-leaf-wrapped Banh Nam, and translucent tapioca Banh Bot Loc filled with caramelized shrimp and pork, served with sweet chili fish sauce.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-outline-subtle">
+              <div class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-royal-hue-purple shrink-0">storefront</span>
+                <div>
+                  <span class="block text-xs text-text-muted">Recommended Addresses</span>
+                  <span class="text-sm text-on-surface-card">Quan Ba Do (8 Nguyen Binh Khiem) · Hang Me (12 Vo Thi Sau)</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-royal-hue-purple shrink-0">payments</span>
+                <div>
+                  <span class="block text-xs text-text-muted">Average Price Range</span>
+                  <span class="text-sm text-royal-hue-purple font-semibold">35,000 – 60,000 VND / plate</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 aspect-[4/3] lg:aspect-auto bg-surface-subtle overflow-hidden order-1 lg:order-2">
+            <img src="../assets/images/Banh Beo - Nam - Loc.jpg" alt="Banh Beo Nam Loc steamed rice cakes" class="w-full h-full object-cover">
+          </div>
+        </article>
+
+        <!-- Dish 3: Com Hen -->
+        <article class="heritage-card bg-surface-card text-on-surface-card rounded-xl border border-outline-subtle overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-5 aspect-[4/3] lg:aspect-auto bg-surface-subtle overflow-hidden">
+            <img src="../assets/images/Com Hen (Clam Rice from Con Hen).jpg" alt="Com Hen clam rice from Con Hen" class="w-full h-full object-cover">
+          </div>
+          <div class="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="self-start text-xs font-semibold text-on-gold-tint bg-gold-tint px-3 py-1 rounded-full">Perfume River Specialty</span>
+              <h2 class="font-headline text-2xl md:text-3xl font-bold text-royal-hue-purple">Com Hen (Clam Rice from Con Hen)</h2>
+              <p class="text-base text-text-muted leading-relaxed">
+                Harvested from the sandy shoals of Con Hen islet, tiny sweet river clams are stir-fried with garlic and tossed over chilled rice with julienned starfruit, toasted peanuts, crispy pork crackling, fresh mint, and a side bowl of steaming ginger-clam broth.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-outline-subtle">
+              <div class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-royal-hue-purple shrink-0">storefront</span>
+                <div>
+                  <span class="block text-xs text-text-muted">Recommended Addresses</span>
+                  <span class="text-sm text-on-surface-card">Com Hen Hoa Dong (64 Kiet 7 Ung Binh) · Com Hen Dap Da (1 Han Mac Tu)</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-royal-hue-purple shrink-0">payments</span>
+                <div>
+                  <span class="block text-xs text-text-muted">Average Price Range</span>
+                  <span class="text-sm text-royal-hue-purple font-semibold">20,000 – 35,000 VND / bowl</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Dish 4: Hue Salt Coffee -->
+        <article class="heritage-card bg-surface-card text-on-surface-card rounded-xl border border-outline-subtle overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between gap-4 order-2 lg:order-1">
+            <div class="flex flex-col gap-2">
+              <span class="self-start text-xs font-semibold text-on-gold-tint bg-gold-tint px-3 py-1 rounded-full">Hue Cafe Invention</span>
+              <h2 class="font-headline text-2xl md:text-3xl font-bold text-royal-hue-purple">Hue Salt Coffee (Ca Phe Muoi)</h2>
+              <p class="text-base text-text-muted leading-relaxed">
+                Created in Hue's quiet garden cafes before sweeping all of Vietnam: slow-dripped dark robusta coffee layered over condensed milk and crowned with a thick, velvety salted cream foam that balances bitterness with caramel-like richness.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-outline-subtle">
+              <div class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-royal-hue-purple shrink-0">storefront</span>
+                <div>
+                  <span class="block text-xs text-text-muted">Recommended Addresses</span>
+                  <span class="text-sm text-on-surface-card">Ca Phe Muoi Original (142 Dang Thai Than) · 10 Nguyen Luong Bang</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-royal-hue-purple shrink-0">payments</span>
+                <div>
+                  <span class="block text-xs text-text-muted">Average Price Range</span>
+                  <span class="text-sm text-royal-hue-purple font-semibold">20,000 – 35,000 VND / glass</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 aspect-[4/3] lg:aspect-auto bg-surface-subtle overflow-hidden order-1 lg:order-2">
+            <img src="../assets/images/Hue Salt Coffee (Ca Phe Muoi).jpg" alt="Hue Salt Coffee" class="w-full h-full object-cover">
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Multi-Column Dark Purple Footer -->
+    <footer class="bg-royal-hue-purple text-on-royal-hue-purple border-t-4 border-imperial-gold">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-outline/30">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-9 h-9 rounded-full border-2 border-imperial-gold bg-surface-dark text-imperial-gold flex items-center justify-center font-display font-bold">H</span>
+              <span class="font-display text-xl font-bold tracking-wide uppercase">HUE HERITAGE</span>
+            </div>
+            <p class="text-sm text-text-on-dark-muted">Curated heritage journeys across the Ancient Capital of Hue, Vietnam.</p>
+            <div class="text-sm text-text-on-dark-muted space-y-1">
+              <p>26 Le Loi, Hue City, Vietnam</p>
+              <p>+84 234 382 4590</p>
+              <p>concierge@hueheritage.vn</p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 class="font-title text-lg font-bold text-imperial-gold">Quick Links</h3>
+            <ul class="space-y-1.5 text-sm text-text-on-dark-muted">
+              <li><a href="index.html" class="hover:text-imperial-gold transition-colors">Home</a></li>
+              <li><a href="destinations.html" class="hover:text-imperial-gold transition-colors">Destinations</a></li>
+              <li><a href="tours.html" class="hover:text-imperial-gold transition-colors">All Heritage Tours</a></li>
+              <li><a href="cuisine.html" class="hover:text-imperial-gold transition-colors">Hue Cuisine Guide</a></li>
+              <li><a href="contact.html" class="hover:text-imperial-gold transition-colors">Contact &amp; Support</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 class="font-title text-lg font-bold text-imperial-gold">Policies</h3>
+            <ul class="space-y-1.5 text-sm text-text-on-dark-muted">
+              <li><a href="contact.html#policies" class="hover:text-imperial-gold transition-colors">Cancellation Policy</a></li>
+              <li><a href="contact.html#policies" class="hover:text-imperial-gold transition-colors">Terms of Service</a></li>
+              <li><a href="contact.html#policies" class="hover:text-imperial-gold transition-colors">Traveler FAQ</a></li>
+              <li><a href="contact.html#policies" class="hover:text-imperial-gold transition-colors">Privacy Guarantee</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-3">
+            <h3 class="font-title text-lg font-bold text-imperial-gold">Imperial Journal</h3>
+            <p class="text-sm text-text-on-dark-muted">Receive Hue Festival dates, seasonal lantern nights, and curated itineraries.</p>
+            <form onsubmit="handleNewsletter(event)" class="flex flex-col gap-2">
+              <input id="newsletter-email" type="email" required placeholder="you@example.com" class="w-full rounded-lg px-3 py-2 bg-surface-dark text-on-surface-dark placeholder:text-text-on-dark-muted border border-outline text-sm">
+              <button type="submit" class="w-full py-2 rounded-lg bg-imperial-gold text-on-imperial-gold text-sm font-bold hover:bg-gold-hover transition-colors">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-on-dark-muted">
+          <p>© 2026 HUE HERITAGE. All rights reserved.</p>
+          <p>26 Le Loi, Hue City · Ancient Capital of Vietnam</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <div id="toast" role="status" class="hidden fixed bottom-6 right-6 z-50 bg-surface-dark text-on-surface-dark border border-imperial-gold px-5 py-3 rounded-lg shadow-xl flex items-center gap-2">
+    <span class="material-symbols-outlined text-imperial-gold" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+    <span id="toast-msg" class="text-sm"></span>
+  </div>
+
+  <script>
+    var toastTimer = null;
+    function showToast(message) {
+      var el = document.getElementById('toast');
+      var msg = document.getElementById('toast-msg');
+      if (!el || !msg) return;
+      msg.textContent = message;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3500);
+    }
+    function handleHeaderSearch(e) {
+      e.preventDefault();
+      window.location.href = 'tours.html';
+    }
+    function handleNewsletter(e) {
+      e.preventDefault();
+      var email = document.getElementById('newsletter-email').value.trim();
+      showToast('Subscribed ' + email + ' to the Imperial Journal.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

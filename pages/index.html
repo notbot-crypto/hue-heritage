@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUE HERITAGE — Touch the Soul of the Ancient Capital</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'royal-hue-purple': '#4A2545',
+            'on-royal-hue-purple': '#FAF8F5',
+            'purple-hover': '#300E2D',
+            'purple-tint': '#FCECF5',
+            'imperial-gold': '#D4AF37',
+            'on-imperial-gold': '#241A00',
+            'gold-hover': '#CCA730',
+            'gold-tint': '#FFEFCC',
+            'on-gold-tint': '#3C2F00',
+            'ivory-white': '#FAF8F5',
+            'on-ivory-white': '#1B1C1A',
+            'surface-card': '#FFFFFF',
+            'on-surface-card': '#1B1C1A',
+            'surface-subtle': '#F2F0ED',
+            'surface-dark': '#300E2D',
+            'on-surface-dark': '#FAF8F5',
+            'text-muted': '#5E5E5C',
+            'text-on-dark-muted': '#D1C3CB',
+            'outline': '#9A8D95',
+            'outline-subtle': '#E4E2DF',
+          },
+          fontFamily: {
+            'display': ['"Playfair Display"', 'serif'],
+            'headline': ['"Playfair Display"', 'serif'],
+            'title': ['"Playfair Display"', 'serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <!-- Liên kết file CSS tách riêng -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-ivory-white text-on-ivory-white font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. Sticky Header -->
+    <header class="sticky top-0 z-40 bg-ivory-white/95 backdrop-blur border-b border-outline-subtle">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between gap-6">
+        <a href="index.html" class="flex items-center gap-2 shrink-0">
+          <span class="w-9 h-9 rounded-full border-2 border-imperial-gold bg-royal-hue-purple text-imperial-gold flex items-center justify-center font-display font-bold">H</span>
+          <span class="font-display text-xl font-bold tracking-wide text-royal-hue-purple uppercase">HUE HERITAGE</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-6">
+          <a href="index.html" class="font-label text-sm font-semibold text-royal-hue-purple border-b-2 border-imperial-gold pb-1">Home</a>
+          <a href="destinations.html" class="font-label text-sm font-semibold text-on-ivory-white hover:text-royal-hue-purple transition-colors">Destinations</a>
+          <a href="tours.html" class="font-label text-sm font-semibold text-on-ivory-white hover:text-royal-hue-purple transition-colors">Tours</a>
+          <a href="cuisine.html" class="font-label text-sm font-semibold text-on-ivory-white hover:text-royal-hue-purple transition-colors">Cuisine</a>
+          <a href="contact.html" class="font-label text-sm font-semibold text-on-ivory-white hover:text-royal-hue-purple transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <form role="search" onsubmit="handleHeaderSearch(event)" class="hidden sm:flex items-center bg-surface-subtle border border-outline-subtle rounded px-4 py-1.5 focus-within:ring-2 focus-within:ring-imperial-gold">
+            <input id="header-search-input" type="search" placeholder="Search Citadel, tours..." class="bg-transparent border-0 p-0 text-sm text-on-ivory-white placeholder:text-text-muted focus:ring-0 w-40 md:w-44">
+            <button type="submit" class="inline-flex items-center justify-center text-royal-hue-purple hover:text-purple-hover ml-2">
+              <span class="material-symbols-outlined text-base">search</span>
+            </button>
+          </form>
+
+          <button type="button" onclick="showToast('Sign in or create an account to manage your Hue Heritage bookings.')" class="px-4 py-2 rounded bg-royal-hue-purple text-on-royal-hue-purple text-sm font-semibold hover:bg-purple-hover transition-colors shrink-0">
+            Login / Register
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. Full-Width Hero Banner -->
+      <section class="relative w-full overflow-hidden bg-surface-dark">
+        <img src="../assets/images/ngo_mon.jpg" alt="Hue Imperial City and Ngo Mon Gate" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-b from-surface-dark/75 via-royal-hue-purple/75 to-surface-dark/90"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-20 flex flex-col items-center text-center gap-6 min-h-[540px] justify-center">
+          <div class="max-w-3xl flex flex-col items-center gap-4">
+            <span class="text-xs font-semibold uppercase tracking-widest text-gold-tint bg-surface-dark/85 border border-imperial-gold/50 px-4 py-1 rounded-full">Vietnam's Imperial Capital · Est. 1802</span>
+            <h1 class="font-display text-4xl md:text-6xl font-bold text-on-surface-dark leading-tight">Touch the Soul of the Ancient Capital</h1>
+            <p class="text-base md:text-lg text-on-surface-dark/90 max-w-2xl">
+              Journey through Nguyen Dynasty citadels, incense-scented craft villages, tranquil lagoons, and royal culinary traditions along the Perfume River.
+            </p>
+          </div>
+
+          <!-- Horizontal Booking Search Bar -->
+          <div class="w-full max-w-4xl mt-4">
+            <form role="search" onsubmit="handleHeroSearch(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-surface-card text-on-surface-card p-4 rounded-xl shadow-xl border border-outline-subtle items-center text-left">
+              <div class="flex items-center gap-2 md:border-r md:border-outline-subtle md:pr-4">
+                <span class="material-symbols-outlined text-royal-hue-purple">location_on</span>
+                <div class="flex-1 min-w-0">
+                  <label for="hero-dest" class="block text-xs font-semibold text-text-muted">Destination</label>
+                  <select id="hero-dest" class="w-full border-0 p-0 text-sm font-medium text-on-surface-card focus:ring-0 bg-transparent">
+                    <option value="All Hue Landmarks">All Hue Landmarks</option>
+                    <option value="Imperial Citadel & Royal Tombs">Imperial Citadel &amp; Royal Tombs</option>
+                    <option value="Thuy Xuan Incense Village">Thuy Xuan Incense Village</option>
+                    <option value="Tam Giang Lagoon">Tam Giang Lagoon</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 md:border-r md:border-outline-subtle md:pr-4">
+                <span class="material-symbols-outlined text-royal-hue-purple">calendar_month</span>
+                <div class="flex-1 min-w-0">
+                  <label for="hero-date" class="block text-xs font-semibold text-text-muted">Departure Date</label>
+                  <input id="hero-date" type="date" value="2026-12-18" class="w-full border-0 p-0 text-sm font-medium text-on-surface-card focus:ring-0 bg-transparent">
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-royal-hue-purple">group</span>
+                <div class="flex-1 min-w-0">
+                  <label for="hero-guests" class="block text-xs font-semibold text-text-muted">Guests</label>
+                  <select id="hero-guests" class="w-full border-0 p-0 text-sm font-medium text-on-surface-card focus:ring-0 bg-transparent">
+                    <option value="1 Guest">1 Guest</option>
+                    <option value="2 Guests" selected>2 Guests</option>
+                    <option value="4 Guests">4 Guests</option>
+                    <option value="6+ Group">6+ Group</option>
+                  </select>
+                </div>
+              </div>
+              <a href="tours.html" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-imperial-gold text-on-imperial-gold text-sm font-bold hover:bg-gold-hover transition-colors">
+                <span class="material-symbols-outlined text-base">search</span>
+                <span>Search Tours</span>
+              </a>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Featured Destinations (4-Column Grid) -->
+      <section id="destinations" class="max-w-7xl mx-auto px-4 md:px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="font-headline text-3xl md:text-4xl font-bold text-royal-hue-purple">Featured Destinations</h2>
+            <p class="text-base text-text-muted mt-1">
+              Four timeless landmarks that define Hue's imperial grandeur, living crafts, and serene waterways.
+            </p>
+          </div>
+          <a href="destinations.html" class="inline-flex items-center gap-1 text-sm font-semibold text-royal-hue-purple hover:text-purple-hover shrink-0">
+            <span>Explore All Destinations</span>
+            <span class="material-symbols-outlined text-base">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <a href="destinations.html" class="heritage-card group bg-surface-card rounded-xl border border-outline-subtle overflow-hidden flex flex-col h-full shadow-sm">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-subtle">
+              <img src="../assets/images/dai_noi.jpg" alt="Imperial Citadel and Royal Tombs in Hue" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 flex flex-col gap-1.5 flex-1">
+              <h3 class="font-title text-xl font-bold text-royal-hue-purple">Imperial Citadel &amp; Royal Tombs</h3>
+              <p class="text-xs font-semibold text-imperial-gold uppercase">UNESCO World Heritage</p>
+              <p class="text-sm text-text-muted mt-1">
+                Walk inside the walled Forbidden Purple City, vermilion palace gates, and pine-shaded imperial mausoleums.
+              </p>
+            </div>
+          </a>
+
+          <a href="destinations.html" class="heritage-card group bg-surface-card rounded-xl border border-outline-subtle overflow-hidden flex flex-col h-full shadow-sm">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-subtle">
+              <img src="../assets/images/thuy_xuan.jpg" alt="Thuy Xuan Incense Village" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 flex flex-col gap-1.5 flex-1">
+              <h3 class="font-title text-xl font-bold text-royal-hue-purple">Thuy Xuan Incense Village</h3>
+              <p class="text-xs font-semibold text-imperial-gold uppercase">700-Year Craft Tradition</p>
+              <p class="text-sm text-text-muted mt-1">
+                Hand-roll sandalwood and cinnamon incense alongside artisans amid radiant bouquets of crimson and gold.
+              </p>
+            </div>
+          </a>
+
+          <a href="destinations.html" class="heritage-card group bg-surface-card rounded-xl border border-outline-subtle overflow-hidden flex flex-col h-full shadow-sm">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-subtle">
+              <img src="../assets/images/tam_giang.jpg" alt="Tam Giang Lagoon at dawn" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 flex flex-col gap-1.5 flex-1">
+              <h3 class="font-title text-xl font-bold text-royal-hue-purple">Tam Giang Lagoon</h3>
+              <p class="text-xs font-semibold text-imperial-gold uppercase">Southeast Asia's Largest Lagoon</p>
+              <p class="text-sm text-text-muted mt-1">
+                Drift past stilted fishing villages and glassy waters painted violet and amber at sunrise and dusk.
+              </p>
+            </div>
+          </a>
+
+          <a href="destinations.html" class="heritage-card group bg-surface-card rounded-xl border border-outline-subtle overflow-hidden flex flex-col h-full shadow-sm">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-subtle">
+              <img src="../assets/images/thien_mu.jpg" alt="Thien Mu Pagoda and Perfume River" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 flex flex-col gap-1.5 flex-1">
+              <h3 class="font-title text-xl font-bold text-royal-hue-purple">Thien Mu Pagoda</h3>
+              <p class="text-xs font-semibold text-imperial-gold uppercase">Perfume River Sanctuary</p>
+              <p class="text-sm text-text-muted mt-1">
+                Admire the seven-story Phuoc Duyen tower rising above tranquil pine gardens since 1601.
+              </p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. Best-Selling Tours (3-Column Grid) -->
+      <section id="tours" class="bg-surface-subtle py-16 border-y border-outline-subtle">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 class="font-headline text-3xl md:text-4xl font-bold text-royal-hue-purple">Best-Selling Tours</h2>
+              <p class="text-base text-text-muted mt-1">
+                Curated private and small-group journeys led by local Hue historians and cultural storytellers.
+              </p>
+            </div>
+            <a href="tours.html" class="inline-flex items-center gap-1 text-sm font-semibold text-royal-hue-purple hover:text-purple-hover shrink-0">
+              <span>View All 6 Tours</span>
+              <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+            <!-- Tour 1 -->
+            <article class="heritage-card bg-surface-card rounded-xl border border-outline-subtle overflow-hidden flex flex-col h-full shadow-sm">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-subtle">
+                <img src="../assets/images/1-Day Hue Heritage Tour.jpg" alt="1-Day Hue Heritage Tour" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-royal-hue-purple bg-purple-tint px-3 py-1 rounded-full">1 Day · 08:00–16:30</span>
+                  <div class="flex items-center gap-1 text-on-gold-tint">
+                    <span class="material-symbols-outlined text-sm text-imperial-gold" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="text-xs font-semibold">4.9 (142)</span>
+                  </div>
+                </div>
+                <h3 class="font-title text-xl font-bold text-on-surface-card">1-Day Hue Heritage Tour</h3>
+                <p class="text-sm text-text-muted flex-1">
+                  Explore the Imperial Citadel, cruise to Thien Mu Pagoda by dragon boat, and visit Khai Dinh Tomb.
+                </p>
+                <footer class="pt-4 mt-2 border-t border-outline-subtle flex items-center justify-between">
+                  <div>
+                    <span class="block text-xs text-text-muted">Per Guest</span>
+                    <span class="text-base text-royal-hue-purple font-bold">750,000 VND</span>
+                  </div>
+                  <a href="tour-detail.html" class="px-4 py-2 rounded-lg bg-imperial-gold text-on-imperial-gold text-sm font-bold hover:bg-gold-hover transition-colors">
+                    Book Now
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Tour 2 -->
+            <article class="heritage-card bg-surface-card rounded-xl border border-outline-subtle overflow-hidden flex flex-col h-full shadow-sm">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-subtle">
+                <img src="../assets/images/Tam Giang Sunset & Seafood Tour.jpg" alt="Tam Giang Sunset and Seafood Tour" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-royal-hue-purple bg-purple-tint px-3 py-1 rounded-full">Half Day · 4.5 hrs</span>
+                  <div class="flex items-center gap-1 text-on-gold-tint">
+                    <span class="material-symbols-outlined text-sm text-imperial-gold" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="text-xs font-semibold">5.0 (88)</span>
+                  </div>
+                </div>
+                <h3 class="font-title text-xl font-bold text-on-surface-card">Tam Giang Sunset &amp; Seafood Tour</h3>
+                <p class="text-sm text-text-muted flex-1">
+                  Paddle across Dam Chuon Lagoon at golden hour and savor freshly grilled lagoon seafood on stilts.
+                </p>
+                <footer class="pt-4 mt-2 border-t border-outline-subtle flex items-center justify-between">
+                  <div>
+                    <span class="block text-xs text-text-muted">Per Guest</span>
+                    <span class="text-base text-royal-hue-purple font-bold">890,000 VND</span>
+                  </div>
+                  <a href="tour-detail.html" class="px-4 py-2 rounded-lg bg-imperial-gold text-on-imperial-gold text-sm font-bold hover:bg-gold-hover transition-colors">
+                    Book Now
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Tour 3 -->
+            <article class="heritage-card bg-surface-card rounded-xl border border-outline-subtle overflow-hidden flex flex-col h-full shadow-sm">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-subtle">
+                <img src="../assets/images/Royal Costume Photoshoot .jpg" alt="Royal Costume Photoshoot at Thuy Xuan" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-royal-hue-purple bg-purple-tint px-3 py-1 rounded-full">Morning · 3 hrs</span>
+                  <div class="flex items-center gap-1 text-on-gold-tint">
+                    <span class="material-symbols-outlined text-sm text-imperial-gold" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="text-xs font-semibold">4.9 (74)</span>
+                  </div>
+                </div>
+                <h3 class="font-title text-xl font-bold text-on-surface-card">Royal Costume Photoshoot at Thuy Xuan</h3>
+                <p class="text-sm text-text-muted flex-1">
+                  Dress in authentic Nguyen Dynasty Nhat Binh robes with a local photographer among vibrant incense fans.
+                </p>
+                <footer class="pt-4 mt-2 border-t border-outline-subtle flex items-center justify-between">
+                  <div>
+                    <span class="block text-xs text-text-muted">Per Guest</span>
+                    <span class="text-base text-royal-hue-purple font-bold">650,000 VND</span>
+                  </div>
+                  <a href="tour-detail.html" class="px-4 py-2 rounded-lg bg-imperial-gold text-on-imperial-gold text-sm font-bold hover:bg-gold-hover transition-colors">
+                    Book Now
+                  </a>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. Multi-Column Dark Purple Footer -->
+    <footer class="bg-royal-hue-purple text-on-royal-hue-purple border-t-4 border-imperial-gold">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-outline/30">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-9 h-9 rounded-full border-2 border-imperial-gold bg-surface-dark text-imperial-gold flex items-center justify-center font-display font-bold">H</span>
+              <span class="font-display text-xl font-bold tracking-wide uppercase">HUE HERITAGE</span>
+            </div>
+            <p class="text-sm text-text-on-dark-muted">Curated heritage journeys across the Ancient Capital of Hue, Vietnam.</p>
+            <div class="text-sm text-text-on-dark-muted space-y-1">
+              <p>26 Le Loi, Hue City, Vietnam</p>
+              <p>+84 234 382 4590</p>
+              <p>concierge@hueheritage.vn</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <h3 class="font-title text-lg font-bold text-imperial-gold">Quick Links</h3>
+            <ul class="space-y-1.5 text-sm text-text-on-dark-muted">
+              <li><a href="index.html" class="hover:text-imperial-gold transition-colors">Home</a></li>
+              <li><a href="destinations.html" class="hover:text-imperial-gold transition-colors">Destinations</a></li>
+              <li><a href="tours.html" class="hover:text-imperial-gold transition-colors">All Heritage Tours</a></li>
+              <li><a href="cuisine.html" class="hover:text-imperial-gold transition-colors">Hue Cuisine Guide</a></li>
+              <li><a href="contact.html" class="hover:text-imperial-gold transition-colors">Contact &amp; Support</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <h3 class="font-title text-lg font-bold text-imperial-gold">Policies</h3>
+            <ul class="space-y-1.5 text-sm text-text-on-dark-muted">
+              <li><a href="contact.html#policies" class="hover:text-imperial-gold transition-colors">Cancellation Policy</a></li>
+              <li><a href="contact.html#policies" class="hover:text-imperial-gold transition-colors">Terms of Service</a></li>
+              <li><a href="contact.html#policies" class="hover:text-imperial-gold transition-colors">Traveler FAQ</a></li>
+              <li><a href="contact.html#policies" class="hover:text-imperial-gold transition-colors">Privacy Guarantee</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 class="font-title text-lg font-bold text-imperial-gold">Imperial Journal</h3>
+            <p class="text-sm text-text-on-dark-muted">Receive Hue Festival dates, seasonal lantern nights, and curated itineraries.</p>
+            <form onsubmit="handleNewsletter(event)" class="flex flex-col gap-2">
+              <input id="newsletter-email" type="email" required placeholder="you@example.com" class="w-full rounded-lg px-3 py-2 bg-surface-dark text-on-surface-dark placeholder:text-text-on-dark-muted border border-outline text-sm">
+              <button type="submit" class="w-full py-2 rounded-lg bg-imperial-gold text-on-imperial-gold text-sm font-bold hover:bg-gold-hover transition-colors">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-on-dark-muted">
+          <p>© 2026 HUE HERITAGE. All rights reserved.</p>
+          <p>26 Le Loi, Hue City · Ancient Capital of Vietnam</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" class="hidden fixed bottom-6 right-6 z-50 bg-surface-dark text-on-surface-dark border border-imperial-gold px-5 py-3 rounded-lg shadow-xl flex items-center gap-2">
+    <span class="material-symbols-outlined text-imperial-gold" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+    <span id="toast-msg" class="text-sm"></span>
+  </div>
+
+  <script>
+    var toastTimer = null;
+    function showToast(message) {
+      var el = document.getElementById('toast');
+      var msg = document.getElementById('toast-msg');
+      if (!el || !msg) return;
+      msg.textContent = message;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3500);
+    }
+    function handleHeaderSearch(e) {
+      e.preventDefault();
+      window.location.href = 'tours.html';
+    }
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      window.location.href = 'tours.html';
+    }
+    function handleNewsletter(e) {
+      e.preventDefault();
+      var email = document.getElementById('newsletter-email').value.trim();
+      showToast('Subscribed ' + email + ' to the Imperial Journal.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

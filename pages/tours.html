@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Hue Heritage Tours — HUE HERITAGE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'royal-hue-purple': '#4A2545',
+            'on-royal-hue-purple': '#FAF8F5',
+            'purple-hover': '#300E2D',
+            'purple-tint': '#FCECF5',
+            'imperial-gold': '#D4AF37',
+            'on-imperial-gold': '#241A00',
+            'gold-hover': '#CCA730',
+            'gold-tint': '#FFEFCC',
+            'on-gold-tint': '#3C2F00',
+            'ivory-white': '#FAF8F5',
+            'on-ivory-white': '#1B1C1A',
+            'surface-card': '#FFFFFF',
+            'on-surface-card': '#1B1C1A',
+            'surface-subtle': '#F2F0ED',
+            'on-surface-subtle': '#30312F',
+            'surface-dark': '#300E2D',
+            'on-surface-dark': '#FAF8F5',
+            'text-muted': '#5E5E5C',
+            'text-on-dark-muted': '#D1C3CB',
+            'outline': '#9A8D95',
+            'outline-subtle': '#E4E2DF',
+          },
+          fontFamily: {
+            'display': ['"Playfair Display"', 'serif'],
+            'headline': ['"Playfair Display"', 'serif'],
+            'title': ['"Playfair Display"', 'serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <!-- Liên kết file CSS tách riêng -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-ivory-white text-on-ivory-white font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-ivory-white/95 backdrop-blur border-b border-outline-subtle">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between gap-6">
+        <a href="index.html" class="flex items-center gap-2 shrink-0">
+          <span class="w-9 h-9 rounded-full border-2 border-imperial-gold bg-royal-hue-purple text-imperial-gold flex items-center justify-center font-display font-bold">H</span>
+          <span class="font-display text-xl font-bold tracking-wide text-royal-hue-purple uppercase">HUE HERITAGE</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-6">
+          <a href="index.html" class="font-label text-sm font-semibold text-on-ivory-white hover:text-royal-hue-purple transition-colors">Home</a>
+          <a href="destinations.html" class="font-label text-sm font-semibold text-on-ivory-white hover:text-royal-hue-purple transition-colors">Destinations</a>
+          <a href="tours.html" class="font-label text-sm font-semibold text-royal-hue-purple border-b-2 border-imperial-gold pb-1">Tours</a>
+          <a href="cuisine.html" class="font-label text-sm font-semibold text-on-ivory-white hover:text-royal-hue-purple transition-colors">Cuisine</a>
+          <a href="contact.html" class="font-label text-sm font-semibold text-on-ivory-white hover:text-royal-hue-purple transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <form role="search" onsubmit="handleHeaderSearch(event)" class="hidden sm:flex items-center bg-surface-subtle border border-outline-subtle rounded px-4 py-1.5 focus-within:ring-2 focus-within:ring-imperial-gold">
+            <input id="header-search-input" type="search" placeholder="Search Citadel, tours..." class="bg-transparent border-0 p-0 text-sm text-on-ivory-white placeholder:text-text-muted focus:ring-0 w-40 md:w-44">
+            <button type="submit" class="inline-flex items-center justify-center text-royal-hue-purple hover:text-purple-hover ml-2">
+              <span class="material-symbols-outlined text-base">search</span>
+            </button>
+          </form>
+
+          <button type="button" onclick="showToast('Sign in or create an account to manage your Hue Heritage bookings.')" class="px-4 py-2 rounded bg-royal-hue-purple text-on-royal-hue-purple text-sm font-semibold hover:bg-purple-hover transition-colors shrink-0">
+            Login / Register
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Page Banner -->
+      <section class="bg-royal-hue-purple text-on-royal-hue-purple border-b-4 border-imperial-gold">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-12 text-center flex flex-col items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-widest text-imperial-gold">Guaranteed Daily Departures</span>
+          <h1 class="font-headline text-3xl md:text-5xl font-bold text-on-royal-hue-purple">All Hue Heritage Tours</h1>
+          <p class="text-base text-text-on-dark-muted max-w-2xl mt-1">
+            Daily departures from 26 Le Loi and central Hue hotels, led by certified local historians and nature guides.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Interactive Filter Bar -->
+      <section class="max-w-7xl mx-auto px-4 md:px-8 pt-10 pb-6">
+        <div class="bg-surface-card border border-outline-subtle rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter tours by category">
+            <button type="button" onclick="setTourCat('all', this)" class="tour-cat-pill px-4 py-1.5 rounded-full text-sm font-semibold bg-royal-hue-purple text-on-royal-hue-purple transition-colors">All Tours</button>
+            <button type="button" onclick="setTourCat('heritage', this)" class="tour-cat-pill px-4 py-1.5 rounded-full text-sm font-semibold bg-surface-subtle text-on-surface-subtle hover:bg-purple-tint transition-colors">Heritage &amp; Tombs</button>
+            <button type="button" onclick="setTourCat('nature', this)" class="tour-cat-pill px-4 py-1.5 rounded-full text-sm font-semibold bg-surface-subtle text-on-surface-subtle hover:bg-purple-tint transition-colors">Nature &amp; Lagoon</button>
+            <button type="button" onclick="setTourCat('cultural', this)" class="tour-cat-pill px-4 py-1.5 rounded-full text-sm font-semibold bg-surface-subtle text-on-surface-subtle hover:bg-purple-tint transition-colors">Cultural Experiences</button>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="price-filter" class="text-xs font-semibold text-text-muted whitespace-nowrap">Price Range:</label>
+            <select id="price-filter" onchange="applyTourFilters()" class="rounded-lg border border-outline-subtle bg-ivory-white text-sm text-on-ivory-white px-3 py-1.5 focus:ring-2 focus:ring-imperial-gold focus:border-imperial-gold">
+              <option value="all">All Prices</option>
+              <option value="under800">Under 800,000 VND</option>
+              <option value="800to1500">800,000 – 1,500,000 VND</option>
+              <option value="over1500">Above 1,500,000 VND</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 3-Column Grid of 6 Tour Cards -->
+      <section class="max-w-7xl mx-auto px-4 md:px-8 pb-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+
+          <!-- Tour 1: 1-Day Heritage Tour -->
+          <article data-cat="heritage" data-price="750000" class="tour-card heritage-card bg-surface-card rounded-xl border border-outline-subtle overflow-hidden flex flex-col h-full shadow-sm">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-subtle">
+              <img src="../assets/images/1-Day Hue Heritage Tour.jpg" alt="1-Day Heritage Tour" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-royal-hue-purple bg-purple-tint px-3 py-1 rounded-full">1 Day · 8.5 hrs</span>
+                <div class="flex items-center gap-1 text-on-gold-tint">
+                  <span class="material-symbols-outlined text-sm text-imperial-gold" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="text-xs font-semibold">4.9 (142)</span>
+                </div>
+              </div>
+              <h2 class="font-title text-xl font-bold text-on-surface-card">1-Day Heritage Tour</h2>
+              <p class="text-sm text-text-muted flex-1">
+                Imperial Citadel, dragon boat to Thien Mu Pagoda, Royal Lunch, and Khai Dinh &amp; Minh Mang Tombs.
+              </p>
+              <footer class="pt-4 border-t border-outline-subtle flex items-center justify-between">
+                <span class="text-base text-royal-hue-purple font-bold">750,000 VND</span>
+                <a href="tour-detail.html" class="px-4 py-2 rounded-lg bg-imperial-gold text-on-imperial-gold text-sm font-bold hover:bg-gold-hover transition-colors shrink-0">
+                  View Details
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Tour 2: Tam Giang Sunset & Seafood Tour -->
+          <article data-cat="nature" data-price="890000" class="tour-card heritage-card bg-surface-card rounded-xl border border-outline-subtle overflow-hidden flex flex-col h-full shadow-sm">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-subtle">
+              <img src="../assets/images/Tam Giang Sunset & Seafood Tour.jpg" alt="Tam Giang Sunset and Seafood Tour" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-royal-hue-purple bg-purple-tint px-3 py-1 rounded-full">Half Day · 4.5 hrs</span>
+                <div class="flex items-center gap-1 text-on-gold-tint">
+                  <span class="material-symbols-outlined text-sm text-imperial-gold" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="text-xs font-semibold">5.0 (88)</span>
+                </div>
+              </div>
+              <h2 class="font-title text-xl font-bold text-on-surface-card">Tam Giang Sunset &amp; Seafood Tour</h2>
+              <p class="text-sm text-text-muted flex-1">
+                Sampan cruise across Dam Chuon Lagoon, net-casting with local fishermen, and sunset seafood dinner.
+              </p>
+              <footer class="pt-4 border-t border-outline-subtle flex items-center justify-between">
+                <span class="text-base text-royal-hue-purple font-bold">890,000 VND</span>
+                <a href="tour-detail.html" class="px-4 py-2 rounded-lg bg-imperial-gold text-on-imperial-gold text-sm font-bold hover:bg-gold-hover transition-colors shrink-0">
+                  View Details
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Tour 3: Royal Costume Photoshoot at Thuy Xuan -->
+          <article data-cat="cultural" data-price="650000" class="tour-card heritage-card bg-surface-card rounded-xl border border-outline-subtle overflow-hidden flex flex-col h-full shadow-sm">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-subtle">
+              <img src="../assets/images/Royal Costume Photoshoot .jpg" alt="Royal Costume Photoshoot at Thuy Xuan" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-royal-hue-purple bg-purple-tint px-3 py-1 rounded-full">Morning · 3 hrs</span>
+                <div class="flex items-center gap-1 text-on-gold-tint">
+                  <span class="material-symbols-outlined text-sm text-imperial-gold" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="text-xs font-semibold">4.9 (74)</span>
+                </div>
+              </div>
+              <h2 class="font-title text-xl font-bold text-on-surface-card">Royal Costume Photoshoot at Thuy Xuan</h2>
+              <p class="text-sm text-text-muted flex-1">
+                Traditional Nguyen Dynasty Nhat Binh robe fitting, incense-rolling workshop, and 30 edited portraits.
+              </p>
+              <footer class="pt-4 border-t border-outline-subtle flex items-center justify-between">
+                <span class="text-base text-royal-hue-purple font-bold">650,000 VND</span>
+                <a href="tour-detail.html" class="px-4 py-2 rounded-lg bg-imperial-gold text-on-imperial-gold text-sm font-bold hover:bg-gold-hover transition-colors shrink-0">
+                  View Details
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Tour 4: Perfume River Dragon Boat & Ca Hue Folk Music -->
+          <article data-cat="cultural" data-price="490000" class="tour-card heritage-card bg-surface-card rounded-xl border border-outline-subtle overflow-hidden flex flex-col h-full shadow-sm">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-subtle">
+              <img src="../assets/images/Perfume River Dragon Boat & Ca Hue.jpg" alt="Perfume River Dragon Boat and Ca Hue Folk Music" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-royal-hue-purple bg-purple-tint px-3 py-1 rounded-full">Evening · 2.5 hrs</span>
+                <div class="flex items-center gap-1 text-on-gold-tint">
+                  <span class="material-symbols-outlined text-sm text-imperial-gold" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="text-xs font-semibold">4.8 (115)</span>
+                </div>
+              </div>
+              <h2 class="font-title text-xl font-bold text-on-surface-card">Perfume River Dragon Boat &amp; Ca Hue Folk Music</h2>
+              <p class="text-sm text-text-muted flex-1">
+                Evening cruise beneath Trang Tien Bridge with live royal court musicians and floating flower lanterns.
+              </p>
+              <footer class="pt-4 border-t border-outline-subtle flex items-center justify-between">
+                <span class="text-base text-royal-hue-purple font-bold">490,000 VND</span>
+                <a href="tour-detail.html" class="px-4 py-2 rounded-lg bg-imperial-gold text-on-imperial-gold text-sm font-bold hover:bg-gold-hover transition-colors shrink-0">
+                  View Details
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Tour 5: Bach Ma National Park Trekking -->
+          <article data-cat="nature" data-price="1150000" class="tour-card heritage-card bg-surface-card rounded-xl border border-outline-subtle overflow-hidden flex flex-col h-full shadow-sm">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-subtle">
+              <img src="../assets/images/Bach Ma National Park Trekking.jpg" alt="Bach Ma National Park Trekking" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-royal-hue-purple bg-purple-tint px-3 py-1 rounded-full">Full Day · 9 hrs</span>
+                <div class="flex items-center gap-1 text-on-gold-tint">
+                  <span class="material-symbols-outlined text-sm text-imperial-gold" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="text-xs font-semibold">4.9 (67)</span>
+                </div>
+              </div>
+              <h2 class="font-title text-xl font-bold text-on-surface-card">Bach Ma National Park Trekking</h2>
+              <p class="text-sm text-text-muted flex-1">
+                Summit Hai Vong Dai viewpoint, swim in Five Lakes cascades, and trek to 300-meter Do Quyen Waterfall.
+              </p>
+              <footer class="pt-4 border-t border-outline-subtle flex items-center justify-between">
+                <span class="text-base text-royal-hue-purple font-bold">1,150,000 VND</span>
+                <a href="tour-detail.html" class="px-4 py-2 rounded-lg bg-imperial-gold text-on-imperial-gold text-sm font-bold hover:bg-gold-hover transition-colors shrink-0">
+                  View Details
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Tour 6: 2D1N Complete Hue Package -->
+          <article data-cat="heritage" data-price="2450000" class="tour-card heritage-card bg-surface-card rounded-xl border border-outline-subtle overflow-hidden flex flex-col h-full shadow-sm">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-subtle">
+              <img src="../assets/images/2D1N Complete Hue Package.jpg" alt="2D1N Complete Hue Package" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-royal-hue-purple bg-purple-tint px-3 py-1 rounded-full">2 Days 1 Night</span>
+                <div class="flex items-center gap-1 text-on-gold-tint">
+                  <span class="material-symbols-outlined text-sm text-imperial-gold" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="text-xs font-semibold">5.0 (53)</span>
+                </div>
+              </div>
+              <h2 class="font-title text-xl font-bold text-on-surface-card">2D1N Complete Hue Package</h2>
+              <p class="text-sm text-text-muted flex-1">
+                Boutique hotel stay, Imperial Citadel &amp; Royal Tombs, Tam Giang Lagoon sunset, and Hue Royal Banquet.
+              </p>
+              <footer class="pt-4 border-t border-outline-subtle flex items-center justify-between">
+                <span class="text-base text-royal-hue-purple font-bold">2,450,000 VND</span>
+                <a href="tour-detail.html" class="px-4 py-2 rounded-lg bg-imperial-gold text-on-imperial-gold text-sm font-bold hover:bg-gold-hover transition-colors shrink-0">
+                  View Details
+                </a>
+              </footer>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Multi-Column Dark Purple Footer -->
+    <footer class="bg-royal-hue-purple text-on-royal-hue-purple border-t-4 border-imperial-gold">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-outline/30">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-9 h-9 rounded-full border-2 border-imperial-gold bg-surface-dark text-imperial-gold flex items-center justify-center font-display font-bold">H</span>
+              <span class="font-display text-xl font-bold tracking-wide uppercase">HUE HERITAGE</span>
+            </div>
+            <p class="text-sm text-text-on-dark-muted">Curated heritage journeys across the Ancient Capital of Hue, Vietnam.</p>
+            <div class="text-sm text-text-on-dark-muted space-y-1">
+              <p>26 Le Loi, Hue City, Vietnam</p>
+              <p>+84 234 382 4590</p>
+              <p>concierge@hueheritage.vn</p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 class="font-title text-lg font-bold text-imperial-gold">Quick Links</h3>
+            <ul class="space-y-1.5 text-sm text-text-on-dark-muted">
+              <li><a href="index.html" class="hover:text-imperial-gold transition-colors">Home</a></li>
+              <li><a href="destinations.html" class="hover:text-imperial-gold transition-colors">Destinations</a></li>
+              <li><a href="tours.html" class="hover:text-imperial-gold transition-colors">All Heritage Tours</a></li>
+              <li><a href="cuisine.html" class="hover:text-imperial-gold transition-colors">Hue Cuisine Guide</a></li>
+              <li><a href="contact.html" class="hover:text-imperial-gold transition-colors">Contact &amp; Support</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 class="font-title text-lg font-bold text-imperial-gold">Policies</h3>
+            <ul class="space-y-1.5 text-sm text-text-on-dark-muted">
+              <li><a href="contact.html#policies" class="hover:text-imperial-gold transition-colors">Cancellation Policy</a></li>
+              <li><a href="contact.html#policies" class="hover:text-imperial-gold transition-colors">Terms of Service</a></li>
+              <li><a href="contact.html#policies" class="hover:text-imperial-gold transition-colors">Traveler FAQ</a></li>
+              <li><a href="contact.html#policies" class="hover:text-imperial-gold transition-colors">Privacy Guarantee</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-3">
+            <h3 class="font-title text-lg font-bold text-imperial-gold">Imperial Journal</h3>
+            <p class="text-sm text-text-on-dark-muted">Receive Hue Festival dates, seasonal lantern nights, and curated itineraries.</p>
+            <form onsubmit="handleNewsletter(event)" class="flex flex-col gap-2">
+              <input id="newsletter-email" type="email" required placeholder="you@example.com" class="w-full rounded-lg px-3 py-2 bg-surface-dark text-on-surface-dark placeholder:text-text-on-dark-muted border border-outline text-sm">
+              <button type="submit" class="w-full py-2 rounded-lg bg-imperial-gold text-on-imperial-gold text-sm font-bold hover:bg-gold-hover transition-colors">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-on-dark-muted">
+          <p>© 2026 HUE HERITAGE. All rights reserved.</p>
+          <p>26 Le Loi, Hue City · Ancient Capital of Vietnam</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <div id="toast" role="status" class="hidden fixed bottom-6 right-6 z-50 bg-surface-dark text-on-surface-dark border border-imperial-gold px-5 py-3 rounded-lg shadow-xl flex items-center gap-2">
+    <span class="material-symbols-outlined text-imperial-gold" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+    <span id="toast-msg" class="text-sm"></span>
+  </div>
+
+  <script>
+    var activeTourCat = 'all';
+    var toastTimer = null;
+    function showToast(message) {
+      var el = document.getElementById('toast');
+      var msg = document.getElementById('toast-msg');
+      if (!el || !msg) return;
+      msg.textContent = message;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3500);
+    }
+    function handleHeaderSearch(e) {
+      e.preventDefault();
+      var q = document.getElementById('header-search-input').value.trim();
+      showToast(q ? 'Searching tours for "' + q + '"...' : 'Showing all Hue Heritage tours.');
+    }
+    function handleNewsletter(e) {
+      e.preventDefault();
+      var email = document.getElementById('newsletter-email').value.trim();
+      showToast('Subscribed ' + email + ' to the Imperial Journal.');
+      e.target.reset();
+    }
+    function setTourCat(cat, btn) {
+      activeTourCat = cat;
+      document.querySelectorAll('.tour-cat-pill').forEach(function (p) {
+        p.classList.remove('bg-royal-hue-purple', 'text-on-royal-hue-purple');
+        p.classList.add('bg-surface-subtle', 'text-on-surface-subtle');
+      });
+      btn.classList.add('bg-royal-hue-purple', 'text-on-royal-hue-purple');
+      btn.classList.remove('bg-surface-subtle', 'text-on-surface-subtle');
+      applyTourFilters();
+    }
+    function applyTourFilters() {
+      var priceRange = document.getElementById('price-filter').value;
+      document.querySelectorAll('.tour-card').forEach(function (card) {
+        var cat = card.getAttribute('data-cat');
+        var price = parseInt(card.getAttribute('data-price'), 10);
+        var catOk = activeTourCat === 'all' || cat === activeTourCat;
+        var priceOk = priceRange === 'all' ||
+          (priceRange === 'under800' && price < 800000) ||
+          (priceRange === '800to1500' && price >= 800000 && price <= 1500000) ||
+          (priceRange === 'over1500' && price > 1500000);
+        if (catOk && priceOk) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

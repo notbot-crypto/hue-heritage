@@ -1,0 +1,66 @@
+/* =========================================================
+   HUE HERITAGE - CUSTOM STYLESHEET (assets/css/style.css)
+   ========================================================= */
+
+:root {
+  --royal-hue-purple: #4A2545;
+  --purple-hover: #300E2D;
+  --purple-tint: #FCECF5;
+  --imperial-gold: #D4AF37;
+  --gold-hover: #CCA730;
+  --gold-tint: #FFEFCC;
+  --ivory-white: #FAF8F5;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #F2F0ED;
+  --surface-dark: #300E2D;
+  --text-main: #1B1C1A;
+  --text-muted: #5E5E5C;
+  --outline-subtle: #E4E2DF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ivory-white);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-display,
+.font-headline,
+.font-title {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Material Symbols chuẩn */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Hiệu ứng thẻ Card */
+.heritage-card {
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s ease;
+}
+
+.heritage-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -8px rgba(74, 37, 69, 0.15);
+}
+
+.heritage-card img {
+  transition: transform 0.5s ease;
+}
+
+.heritage-card:hover img {
+  transform: scale(1.04);
+}
